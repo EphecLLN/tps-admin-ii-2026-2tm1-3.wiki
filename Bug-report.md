@@ -2,6 +2,7 @@
  
 ## Titre de l'issue
 Impossible de démarrer le conteneur nginx via Docker Compose — Erreur `host not found in upstream "php"` et certificat SSL révoqué
+Rédigée par : Gaspard Munguia Coca 
  
 ---
  
