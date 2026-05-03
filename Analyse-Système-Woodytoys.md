@@ -1,9 +1,11 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>TP-08 — WoodyToys : Haute disponibilité et optimisation des performances</h1>
-<h2>Architecture</h2>
-<p>Avant de commencer, voici l'arborescence du dossier de travail :</p>
-<pre><code>woodytoys/
+# TP-08 — WoodyToys : Haute disponibilité et optimisation des performances
+ 
+## Architecture
+ 
+Avant de commencer, voici l'arborescence du dossier de travail :
+ 
+```
+woodytoys/
 ├── README.md
 ├── libs
 │   └── woody_business
@@ -29,26 +31,38 @@
     └── reverse-proxy
         ├── Dockerfile
         └── default.conf
-</code></pre>
-<hr>
-<h2>1. Quelle technologie se cache derrière chaque service ?</h2>
-
-Service | Dossier | Technologie
--- | -- | --
-api | api | Python 3.12 (Bookworm)
-database | database | MySQL
-front | front | Nginx 1.25.4
-reverse-proxy | reverse-proxy | Nginx Alpine
-
-
-<h3>Comportement du reverse proxy</h3>
-<p>Le fichier <code>default.conf</code> définit les règles suivantes :</p>
-<ul>
-<li>Écoute sur le <strong>port 8080</strong></li>
-<li><code>/api</code> → redirige vers le conteneur <strong>api</strong> sur le port 5000</li>
-<li><code>/</code> → redirige vers le conteneur <strong>front</strong> sur le port 80</li>
-<li>⚠️ Un <code>limit_rate 300k</code> est volontairement configuré pour simuler un trafic élevé (utilisé dans la partie optimisation du TP)</li>
-</ul>
-<hr>
-
-
+```
+ 
+---
+ 
+## 1. Quelle technologie se cache derrière chaque service ?
+ 
+| Service | Dossier | Technologie |
+|---------|---------|-------------|
+| api | api | Python 3.12 (Bookworm) |
+| database | database | MySQL |
+| front | front | Nginx 1.25.4 |
+| reverse-proxy | reverse-proxy | Nginx Alpine |
+ 
+---
+ 
+## 2. Flux de données
+ 
+Voici les flux de données entre les différents services de l'application :
+ 
+| De | Vers | Protocole | Description |
+|----|------|-----------|-------------|
+| Utilisateur | reverse-proxy | HTTP (port 80) | L'utilisateur accède au site |
+| reverse-proxy | front | HTTP (port 80) | Redirection vers les pages statiques |
+| reverse-proxy | api | HTTP (port 5000) | Redirection des requêtes `/api` |
+| api | database | MySQL (port 3306) | L'API interroge la base de données |
+ 
+### Comportement du reverse proxy
+ 
+Le fichier `default.conf` définit les règles suivantes :
+ 
+- Écoute sur le **port 8080**
+- `/api` → redirige vers le conteneur **api** sur le port 5000
+- `/` → redirige vers le conteneur **front** sur le port 80
+- ⚠️ Un `limit_rate 300k` est volontairement configuré pour simuler un trafic élevé (utilisé dans la partie optimisation du TP)
+---
