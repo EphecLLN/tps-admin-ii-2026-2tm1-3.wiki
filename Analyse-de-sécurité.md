@@ -26,6 +26,24 @@ Important : Décrivez ici précisément l'usage que vous avez fait d'outils IA (
 
 *Expliquez vos choix architecturaux. Pourquoi cette segmentation ? Pourquoi ces adresses IP ? Vous pouvez déjà faire le lien avec l'analyse de sécurité qui vient après.*
 
+Dans le cadre de sécurisation de l'infrastructure de Woodytoys.lab, voici la doccumentation et son explication qui justifie les choix fait par l'administration système linux, nous allons décortiquer le reseau et annalyser et justifier chaque'un des choix menée par l'entreprise. 
+
+*La segmentation*
+
+Alor tout d'abord nous pouvons voir que les reseau a été segementer afin de clarifier les différentes couches, cette ségementation est necessaire afin d'avoir une meilleur lisbilité et comphrénsion du schéma. Nous pouvons voir ces différentes couches : 
+- internet
+- Firewall 
+- DMZ (zone démilitariée)
+- Zone Lan interne 
+--> et dan le zone lan interne nous avons repreenter les différentes machines et leur container docker, car pour des raions de Securitée, nous utilisons Swarm afin de garentir une haute disponibilitée de nos infrastructures 
+
+(ici je vais expliquer chaque utilitée de chaque couche ect....)
+
+
+*Table de routage: interêts des adresses Ip* 
+
+*Justification : Lien avec la sécuritée de l'infrastructure*
+
 ### 2.3. Identification et description des flux
 
 *Listez et décrivez tous les flux de données qui circulent dans l'architecture. Vous pouvez pour cela utiliser un tableau tel que celui ci-dessous.  
