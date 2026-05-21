@@ -24,7 +24,7 @@ https://claude.ai/share/4f545bba-af89-4e21-9a93-b6ffb7b9396c
 
 ### 1.1. Schéma réseau
 
-<img width="700" height="800" alt="Schém drawio" src="https://github.com/user-attachments/assets/cb3aa232-b2b2-42a8-9a96-33abc7c25b96" />
+<img width="1137" height="1383" alt="Schéma analyse réseau V2" src="https://github.com/user-attachments/assets/7a480f9d-6207-4ab0-a583-88cb267c5155" />
 
 L’infrastructure repose sur plusieurs VPS hébergeant un cluster Docker Swarm.  
 Les services sont segmentés en plusieurs réseaux overlay afin de limiter les communications non nécessaires et réduire la surface d’attaque.
