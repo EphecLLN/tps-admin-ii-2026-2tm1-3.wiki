@@ -10,6 +10,8 @@ Important : Décrivez ici précisément l'usage que vous avez fait d'outils IA (
 
 _Dans le cadre de ce devoir l'ia a été utilisée de façon modérée-faible : pour la correction grammatical et pour apporter un point de vue extérieur à la documentation._
 
+Voici la conversation : https://claude.ai/share/4f545bba-af89-4e21-9a93-b6ffb7b9396c 
+
 ---
 
 ## 1.  Présentation de l'infrastructure sécurisée
