@@ -62,6 +62,13 @@ Une représentation des flux sous forme de flèches par dessus le schéma résea
 | [Ex: Client Web] | [DMZ - Web Server]   | HTTPS     | 443/tcp  | Entrant         | Accès utilisateur public |
 | [Ex: Web Server] | [Zone Interne - App] | TCP       | 8080/tcp | Entrant/Sortant | Communication API        |
 | ...              | ...                  | ...       | ...      | ...             | ...                      |
+|                  |                      |           |          |                 |                          |
+|                  |                      |           |          |                 |                          |
+|                  |                      |           |          |                 |                          |
+|                  |                      |           |          |                 |                          |
+|                  |                      |           |          |                 |                          |
+|                  |                      |           |          |                 |                          |
+|                  |                      |           |          |                 |                          |
 
 ### 2.4. Analyse  des Flux
 
