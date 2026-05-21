@@ -14,8 +14,8 @@ Important : Décrivez ici précisément l'usage que vous avez fait d'outils IA (
 
 ### 1.1. Schéma réseau
 
-<img width="800" height="900" alt="Schéma_res drawio (1)" src="https://github.com/user-attachments/assets/03271d08-2a45-40fa-9284-65bfb43b262b" />
 
+<img width="800" height="900" alt="Schéa_res drawio" src="https://github.com/user-attachments/assets/49b1a230-9ffc-4674-bbd0-5925ac6d83f2" />
 
 ### 1.2. Justification du schéma
 
