@@ -1,4 +1,11 @@
-### Déclaration d'usage de l'IA
+### Analyse de sécurité
+
+**Groupe :** 2Tm1-3
+**Composition du groupe :** Gaspard Munguia Coca et Vanroy Théo
+**Date :** 02-05-2026
+
+
+## Déclaration d'usage de l'IA
 
 Dans le cadre de ce travail, une intelligence artificielle générative (Claude AI) a été utilisée de manière limitée afin de :
 
