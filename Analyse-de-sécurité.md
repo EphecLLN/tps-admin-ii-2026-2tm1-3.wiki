@@ -8,6 +8,8 @@
 
 Important : Décrivez ici précisément l'usage que vous avez fait d'outils IA (nom de l'outil et type d'usage).  Si un outil a été utilisé pour généré du texte, ce texte doit être explicitement identifié, et le prompt/conversation doit être référencé (ex : lien vers une page wiki contentant les échénages avec le chatbot).
 
+_Dans le cadre de ce devoir l'ia a été utilisée de façon modérée-faible : pour la correction grammatical et pour apporter un point de vue extérieur à la documentation._
+
 ---
 
 ## 1.  Présentation de l'infrastructure sécurisée
@@ -19,25 +21,34 @@ Important : Décrivez ici précisément l'usage que vous avez fait d'outils IA (
 
 ### 1.2. Justification du schéma
 
-*Expliquez vos choix architecturaux. Pourquoi cette segmentation ? Pourquoi ces adresses IP ? Vous pouvez déjà faire le lien avec l'analyse de sécurité qui vient après.*
+Dans le cadre de la sécurisation de l'infrastructure de Woody Toys.lab, voici la documentation et son explication qui justifie les choix faits par l'administration système Linux. Nous allons décortiquer le réseau, analyser et justifier chacun des choix menés par l'entreprise et l'équipe d'administration réseau systèmes.
 
-Dans le cadre de sécurisation de l'infrastructure de Woodytoys.lab, voici la doccumentation et son explication qui justifie les choix fait par l'administration système linux, nous allons décortiquer le reseau et annalyser et justifier chaque'un des choix menée par l'entreprise. 
+Le réseau a été segmenté en plusieurs couches distinctes, afin de clarifier le rôle de chaque système. Ici, le but d'une segmentation du réseau est d'appliquer le principe du moindre privilège ; chaque composante du réseau aura donc accès au strict minimum des ressources dont elle a besoin pour fonctionner.
 
-*La segmentation*
+Passons maintenant à la décortication de la segmentation elle-même. Je vais passer en revue chaque couche, la détailler et justifier le choix de l'équipe d'administration système.
 
-Alor tout d'abord nous pouvons voir que les reseau a été segementer afin de clarifier les différentes couches, cette ségementation est necessaire afin d'avoir une meilleur lisbilité et comphrénsion du schéma. Nous pouvons voir ces différentes couches : 
-- internet
-- Firewall 
-- DMZ (zone démilitariée)
-- Zone Lan interne 
---> et dan le zone lan interne nous avons repreenter les différentes machines et leur container docker, car pour des raions de Securitée, nous utilisons Swarm afin de garentir une haute disponibilitée de nos infrastructures 
+### **Internet -- (Non fiable) :**
+Ici nous avons notre première couche : Internet. Pour ce qui est d'Internet en général, on peut retrouver 2 composants dans cette couche, parfois plus, parfois moins. Dans notre schéma, nous avons une adresse publique et notre DNS public. Quand je dis DNS public, je ne parle pas du serveur en lui-même, mais plutôt du site dans notre exemple : woody.m1-3.ephec-ti.be. Pourquoi n'avoir que ces composants et pourquoi cette position dans le schéma ? Car on considère que tout le trafic entrant d'Internet est non fiable, il nécessite d'être filtré par le pare-feu, et on part du postulat que tout trafic entrant d'Internet est potentiellement malveillant.
 
-(ici je vais expliquer chaque utilitée de chaque couche ect....)
+***
 
+### **VPS 1 :**
+Dans mon schéma réseau, une chose pourrait porter à confusion : le manager 1 (qui est un nœud dans mon cluster Swarm) se trouve au-dessus de worker 1 et de worker 2. Je justifie ce choix par la présence de mon serveur DNS sur mon manager 1. Considérons qu'il a la même position que le reste de mes nœuds présents dans mon cluster Swarm.
 
-*Table de routage: interêts des adresses Ip* 
+### **Cluster Swarm -- (Workers avec leur pare-feu) :**
+Après avoir fait cet aparté sur le worker 1, je vais tout regrouper ici afin d'expliquer plusieurs choses. Dans un premier temps, expliquer pourquoi mon infrastructure ne possède ni DMZ publique, ni pare-feu dédié (Cloudflare, etc.). Ce choix s'explique par la simplicité de mon infrastructure ; n'étant pas une infrastructure gigantesque, il était plus simple et plus rapide de mettre en place un Swarm, donc un cluster avec différents nœuds. Chaque nœud assure sa propre sécurité : chaque VPS possède un pare-feu UFW dédié, ainsi que deux prisons Fail2ban, et est uniquement accessible par clé publique SSH avec un port dédié. De plus, la mise en place d'un cluster à plusieurs nœuds assure une haute disponibilité. J'ai aussi pris soin de faire varier les opérateurs de mes VPS ; ainsi, si OVH ou Océan Bleu rencontre un problème et que les machines de l'infrastructure tombent, il y aura toujours au minimum 1 VPS opérationnel pour assurer le bon fonctionnement des services.
 
-*Justification : Lien avec la sécuritée de l'infrastructure*
+Notons qu'un reverse proxy est également présent ; celui-ci me permet de mettre en place des microservices et une API gateway, afin de limiter le nombre de requêtes vers la base de données et ainsi protéger une composante vitale de l'infrastructure.
+
+Les adresses IP sur mes machines sont les adresses IP publiques fournies par les opérateurs (OVH & Océan Bleu). Le manager 1 (91.134.137.125) héberge le serveur DNS qui résout vers woody.m1-3.ephec-ti.be. La particularité est que le serveur DNS possède un round robin, ainsi la charge est répartie équitablement entre les VPS, couplé à un health check bien sûr. Ce sujet sera davantage développé plus tard dans cette documentation.
+
+***
+
+### **Réseau overlay Web :**
+Ici, nous avons fait le choix de créer des réseaux afin d'isoler et de protéger correctement les services. Dans notre infrastructure, nous voyons la présence d'un réseau « WEB » ; celui-ci sert de DMZ virtuelle. Pour éviter que le front-end ou une personne mal intentionnée ne communique avec la base de données, nous allons mettre en place une DMZ, donc une zone démilitarisée, qui servira de tampon. Seul le front-end sera accessible depuis Internet, et c'est l'API qui s'occupera de communiquer avec la base de données, car le front-end n'étant pas dans le même réseau n'y aura jamais accès directement. J'en viens donc à mon second point.
+
+### **Réseau overlay dbnet :**
+Ce réseau est un réseau isolé, inaccessible depuis Internet. Aucun port n'étant publié, la communication entre le front-end et la base de données n'est possible qu'à travers l'API. On évite ainsi que n'importe qui communique avec la base de données de n'importe quelle façon, et on isole les composants vitaux de notre infrastructure.
 
 ### 2.3. Identification et description des flux
 
