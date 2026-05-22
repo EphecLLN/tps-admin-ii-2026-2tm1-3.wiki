@@ -1,7 +1,7 @@
 # Analyse de sécurité
 
 **Groupe :** 2Tm1-3
-**Composition du groupe :** Gaspard Munguia Coca
+**Composition du groupe :** Gaspard Munguia Coca et Théo Vanroy
 **Date :** 02-05-2026
 
 ### Déclaration d'usage de l'IA
